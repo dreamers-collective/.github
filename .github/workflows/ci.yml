@@ -9,6 +9,7 @@ permissions:
 
 jobs:
   gate:
+    name: ci / gate
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
