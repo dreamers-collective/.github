@@ -17,9 +17,10 @@ Kilde: `dreamers-collective/.github` (letvægts kontrolplan).
   - `dreamers-collective/.github/.github/workflows/deploy-sliplane.yml@main`
 
 ## 3. Secrets & isolation
-- Doppler-projekt: `dc-team-agent` (fuldstændigt adskilt fra `agent-stefan` og `tc-data-kv-tc`).
+- **Produktion (Azure Key Vault):** `dc-data-kv` er kanonisk vault for DC-produktion (fx `dc-macro-mcp` secrets kopieret til Sliplane, jf. `dc-macro-mcp/AGENTS.md`).
+- **Udvikling (Doppler):** `dc-team-agent` (fuldstændigt adskilt fra `agent-stefan` og `tc-data-kv-tc`).
   - Udvikling (`Mac` + Coder `dc` `/home/dev/dc`): `dc-team-agent/dev`.
-  - Produktion: scoped `prd_*` configs (fx `dc-team-agent/prd_dc_macro_mcp`).
+  - Ikke-hemmelige/delte configs: fx `dc-team-agent/prd_dc_macro_mcp`.
 - Udskriv **aldrig** secret-værdier i kode, PR'er, chat eller logs. Brug kun `doppler secrets --only-names` og `doppler run -- <cmd>`.
 
 ## 4. Kontrol & drift

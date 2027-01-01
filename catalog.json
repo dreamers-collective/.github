@@ -22,19 +22,19 @@
       "id": "dc-dd-agent",
       "repository": "dreamers-collective/dc-dd-agent",
       "category": "agent",
-      "has_ci": false,
-      "required_checks": [],
+      "has_ci": true,
+      "required_checks": ["ci / gate"],
       "status": "active",
-      "notes": "Mangler CI-workflow (planlagt på dc-local)."
+      "notes": "CI via .github/workflows/ci.yml på dc-local (pytest dd/tests)."
     },
     {
       "id": "dc-design",
       "repository": "dreamers-collective/dc-design",
       "category": "design",
-      "has_ci": false,
-      "required_checks": [],
+      "has_ci": true,
+      "required_checks": ["ci / gate"],
       "status": "active",
-      "notes": "Mangler CI-workflow."
+      "notes": "CI via .github/workflows/ci.yml på dc-local (typecheck + build)."
     },
     {
       "id": "dc-economic-mcp",
@@ -72,9 +72,11 @@
       "status": "live",
       "runtime": "sliplane:dreamers-collective/dc-macro-mcp",
       "secrets": {
+        "vault": "azure-kv:dc-data-kv",
         "dev": "dc-team-agent/dev",
-        "runtime": "dc-team-agent/prd_dc_macro_mcp"
-      }
+        "runtime": "sliplane-env (spejlet fra dc-data-kv; Doppler prd_dc_macro_mcp har kun ikke-hemmeligheder)"
+      },
+      "notes": "Kanonisk secret-vault er Azure Key Vault dc-data-kv (jf. repoets AGENTS.md); Sliplane holder runtime env vars."
     },
     {
       "id": "dc-multiregnskab-mcp",
@@ -89,19 +91,19 @@
       "id": "dc-signals-radar",
       "repository": "dreamers-collective/dc-signals-radar",
       "category": "app",
-      "has_ci": false,
-      "required_checks": [],
+      "has_ci": true,
+      "required_checks": ["ci / gate"],
       "status": "active",
-      "notes": "Mangler CI-workflow."
+      "notes": "CI via .github/workflows/ci.yml på dc-local (JSON + Python/JS syntakstjek; Playwright E2E afventer Chromium på runner)."
     },
     {
       "id": "ec-design",
       "repository": "dreamers-collective/ec-design",
       "category": "design",
-      "has_ci": false,
-      "required_checks": [],
+      "has_ci": true,
+      "required_checks": ["ci / gate"],
       "status": "active",
-      "notes": "Mangler CI-workflow."
+      "notes": "CI via .github/workflows/ci.yml på dc-local (typecheck + build)."
     },
     {
       "id": "klubben-app",
