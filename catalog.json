@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "updated": "2027-01-01",
+  "org": "dreamers-collective",
+  "control_plane": "dreamers-collective/.github",
+  "doppler_project": "dc-team-agent",
+  "runner_labels": {
+    "plain": "dc-local",
+    "docker": "dc-local-docker"
+  },
+  "repos": [
+    {
+      "id": ".github",
+      "repository": "dreamers-collective/.github",
+      "category": "control-plane",
+      "has_ci": true,
+      "required_checks": ["ci / gate"],
+      "status": "live",
+      "notes": "Letvægts GitOps-kontrolplan, katalog, standard, reusable workflows og ruleset-håndhævelse for dreamers-collective."
+    },
+    {
+      "id": "dc-dd-agent",
+      "repository": "dreamers-collective/dc-dd-agent",
+      "category": "agent",
+      "has_ci": false,
+      "required_checks": [],
+      "status": "active",
+      "notes": "Mangler CI-workflow (planlagt på dc-local)."
+    },
+    {
+      "id": "dc-design",
+      "repository": "dreamers-collective/dc-design",
+      "category": "design",
+      "has_ci": false,
+      "required_checks": [],
+      "status": "active",
+      "notes": "Mangler CI-workflow."
+    },
+    {
+      "id": "dc-economic-mcp",
+      "repository": "dreamers-collective/dc-economic-mcp",
+      "category": "mcp",
+      "has_ci": true,
+      "required_checks": [],
+      "status": "active",
+      "secrets": { "dev": "dc-team-agent/dev" }
+    },
+    {
+      "id": "dc-eulaw-mcp",
+      "repository": "dreamers-collective/dc-eulaw-mcp",
+      "category": "mcp",
+      "has_ci": true,
+      "required_checks": [],
+      "status": "active",
+      "secrets": { "dev": "dc-team-agent/dev" }
+    },
+    {
+      "id": "dc-firmaapi-mcp",
+      "repository": "dreamers-collective/dc-firmaapi-mcp",
+      "category": "mcp",
+      "has_ci": true,
+      "required_checks": [],
+      "status": "active",
+      "secrets": { "dev": "dc-team-agent/dev" }
+    },
+    {
+      "id": "dc-macro-mcp",
+      "repository": "dreamers-collective/dc-macro-mcp",
+      "category": "sliplane-mcp",
+      "has_ci": true,
+      "required_checks": [],
+      "status": "live",
+      "runtime": "sliplane:dreamers-collective/dc-macro-mcp",
+      "secrets": {
+        "dev": "dc-team-agent/dev",
+        "runtime": "dc-team-agent/prd_dc_macro_mcp"
+      }
+    },
+    {
+      "id": "dc-multiregnskab-mcp",
+      "repository": "dreamers-collective/dc-multiregnskab-mcp",
+      "category": "mcp",
+      "has_ci": true,
+      "required_checks": [],
+      "status": "active",
+      "secrets": { "dev": "dc-team-agent/dev" }
+    },
+    {
+      "id": "dc-signals-radar",
+      "repository": "dreamers-collective/dc-signals-radar",
+      "category": "app",
+      "has_ci": false,
+      "required_checks": [],
+      "status": "active",
+      "notes": "Mangler CI-workflow."
+    },
+    {
+      "id": "ec-design",
+      "repository": "dreamers-collective/ec-design",
+      "category": "design",
+      "has_ci": false,
+      "required_checks": [],
+      "status": "active",
+      "notes": "Mangler CI-workflow."
+    },
+    {
+      "id": "klubben-app",
+      "repository": "dreamers-collective/klubben-app",
+      "category": "app",
+      "has_ci": true,
+      "required_checks": ["ci / gate"],
+      "status": "building",
+      "keep_existing_ruleset": true,
+      "notes": "Egen aktiv ruleset 'main' (id 30235619) bevares uændret."
+    }
+  ],
+  "sliplane_services": [
+    {
+      "project": "dreamers-collective",
+      "service": "dc-macro-mcp",
+      "status": "live",
+      "doppler": "dc-team-agent/prd_dc_macro_mcp"
+    },
+    {
+      "project": "dc-multica",
+      "service": "dc-multica-web",
+      "status": "live",
+      "doppler": null
+    },
+    {
+      "project": "dc-multica",
+      "service": "dc-multica-backend",
+      "status": "live",
+      "doppler": null
+    }
+  ]
+}

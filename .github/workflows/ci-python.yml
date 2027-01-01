@@ -1,0 +1,27 @@
+name: reusable-ci-python
+on:
+  workflow_call:
+    inputs:
+      runner:
+        type: string
+        default: dc-local
+      python-version:
+        type: string
+        default: "3.11"
+      test-command:
+        type: string
+        default: python3 -m unittest discover -s tests -v
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ${{ inputs.runner == 'ubuntu-latest' && fromJSON('["ubuntu-latest"]') || fromJSON(format('["self-hosted","{0}"]', inputs.runner)) }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ inputs.python-version }}
+      - run: ${{ inputs.test-command }}

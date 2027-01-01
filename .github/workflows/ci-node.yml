@@ -1,0 +1,28 @@
+name: reusable-ci-node
+on:
+  workflow_call:
+    inputs:
+      runner:
+        type: string
+        default: dc-local
+      node-version:
+        type: string
+        default: "24"
+      test-command:
+        type: string
+        default: npm test
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ${{ inputs.runner == 'ubuntu-latest' && fromJSON('["ubuntu-latest"]') || fromJSON(format('["self-hosted","{0}"]', inputs.runner)) }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node-version }}
+      - run: npm ci
+      - run: ${{ inputs.test-command }}
