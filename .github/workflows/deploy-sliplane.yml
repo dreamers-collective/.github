@@ -1,0 +1,39 @@
+name: reusable-deploy-sliplane
+on:
+  workflow_call:
+    inputs:
+      health-url:
+        type: string
+        required: true
+      runner:
+        type: string
+        default: dc-local
+    secrets:
+      SLIPLANE_DEPLOY_HOOK:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ${{ inputs.runner == 'ubuntu-latest' && fromJSON('["ubuntu-latest"]') || fromJSON(format('["self-hosted","{0}"]', inputs.runner)) }}
+    timeout-minutes: 10
+    steps:
+      - name: Trigger Sliplane deploy hook
+        env:
+          HOOK: ${{ secrets.SLIPLANE_DEPLOY_HOOK }}
+        run: curl -fsS -X POST "$HOOK" >/dev/null
+      - name: Smoke health check
+        env:
+          URL: ${{ inputs.health-url }}
+        run: |
+          for i in $(seq 1 12); do
+            if [ "$(curl -s -o /dev/null -w '%{http_code}' "$URL")" = "200" ]; then
+              echo "health OK: $URL"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::health check failed for $URL"
+          exit 1
